@@ -3,6 +3,8 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
+// @house/button: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add.
+
 // Importance sets the look: main (the one main action), row (a primary repeated on every row), secondary, text.
 export const buttonVariants = cva(
   "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-house border font-medium transition-[background-color,color,box-shadow,translate] duration-150 ease-out motion-reduce:transition-none focused:outline-2 focused:outline-offset-2 focused:outline-pen pressed:translate-x-0.5 pressed:translate-y-0.5 pressed:shadow-none motion-reduce:pressed:translate-0 disabled:pointer-events-none disabled:border-dashed disabled:border-ink-faint disabled:bg-paper disabled:text-ink-muted disabled:shadow-none [&_svg]:size-4 [&_svg]:shrink-0",

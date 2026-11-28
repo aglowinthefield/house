@@ -1,4 +1,4 @@
-/* House tokens: ink and pen. Vendored from https://aglowinthefield.github.io/house; change them there, not in a copy. */
+/* @house/tokens: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add. */
 @import "@fontsource/rampart-one";
 @import "@fontsource/hachi-maru-pop";
 

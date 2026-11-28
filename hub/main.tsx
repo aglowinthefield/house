@@ -443,6 +443,9 @@ function Hub() {
                   Import the tokens after Tailwind: <code className="font-mono text-[13px]">@import "./styles/house.css";</code>
                 </li>
                 <li>Never edit a copied file. Wrap it instead, so the next add can overwrite it.</li>
+                <li>
+                  Check for updates with <code className="font-mono text-[13px]">node scripts/sync.mjs path/to/app</code>; on mochi a weekly timer does it and files an Alice card when an app is behind.
+                </li>
               </ol>
             </div>
           </Section>

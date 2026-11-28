@@ -33,6 +33,19 @@ The files are copied into your app, so a change here never reaches an app until 
 | `drawn` | Display, SmallPrint, Figure, Bubble, EmptyState |
 | `pen-mark` | Circle, underline, star, arrow, tick, cross, heart; Circled |
 
+## Keep apps current
+
+`scripts/sync.mjs <app-dir>` reports which of an app's vendored files have fallen behind the registry, without writing anything. It finds the items from the `// @house/<item>:` line in each copied file. It exits 0 when the app is up to date, 1 when it's behind and 2 when something is broken. With `--card` it also files one Alice card (keyed, so it never duplicates) that runs the update and the app's checks.
+
+On mochi, `ops/house-sync.timer` runs it every Monday for Alice:
+
+```sh
+cp ops/house-sync.service ops/house-sync.timer ~/.config/systemd/user/
+systemctl --user daemon-reload && systemctl --user enable --now house-sync.timer
+```
+
+Add an app by adding another `ExecStart=` line to the service. `journalctl --user -u house-sync` shows each run.
+
 ## Develop
 
 `npm install`, then `npm run dev` for the hub and `npm run check` before a PR. See `AGENTS.md`.

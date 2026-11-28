@@ -2,6 +2,8 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 import { PenMark, type Mark } from "@/registry/house/ui/pen-mark";
 
+// @house/drawn: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add.
+
 /** The one display title per page, over small print. */
 export function Display({ className, ...props }: React.ComponentProps<"h1">) {
   return <h1 data-slot="display" className={cn("m-0 font-display text-[76px] leading-none font-normal tracking-[-0.02em]", className)} {...props} />;

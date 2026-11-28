@@ -1,0 +1,12 @@
+# Weekly check that apps on this machine have pulled the latest @house parts. When one is behind,
+# scripts/sync.mjs files a keyed Alice card in Ready. Install: see README "Keep apps current".
+[Unit]
+Description=Check apps for @house updates and file Alice cards
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStartPre=/usr/bin/git -C %h/code/house pull --ff-only --quiet
+# Exit 1 means "behind, card filed", which is the job working.
+SuccessExitStatus=1
+ExecStart=/usr/bin/env node %h/code/house/scripts/sync.mjs %h/code/alice --card

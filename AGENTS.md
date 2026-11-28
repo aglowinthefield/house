@@ -11,12 +11,14 @@ Design decisions follow [Tom's philosophy](https://github.com/aglowinthefield/sk
 - `registry/house/styles/house.css`: every token. Light values sit in `@theme`, dark values in `.dark`. `lib/tokens.ts` parses this file for the hub and the contrast test, so it stays the one copy.
 - `registry/house/ui/*.tsx`: the components. Import `cn` from `@/lib/utils` and siblings from `@/registry/house/ui/...`; `shadcn add` rewrites both paths for the consuming app.
 - `registry.json`: the item list. Every file under `registry/house` belongs to an item.
+- `scripts/sync.mjs`: reports an app's drift from the registry and, with `--card`, files an Alice card for it. `ops/` holds the weekly systemd timer that runs it on mochi.
 - `hub/`: the hub page. It renders the real components, light beside dark, plus Alice's Today page as the reference build.
 
 ## Rules
 
 - Change a component, its hub section and `DESIGN.md` in the same PR.
 - Interaction states use the `hovered:`, `focused:` and `pressed:` variants from `house.css`, not `hover:`, so the hub can preview them with `data-force`.
+- Every component file keeps its `// @house/<item>:` line after the imports. sync.mjs finds an app's items by it, and shadcn drops a file's leading comment, so it can't go first.
 - No app-specific parts. A piece only Alice uses stays in Alice.
 - A token change must keep `npm test` green: it checks every colour against the contrast floors in both modes.
 

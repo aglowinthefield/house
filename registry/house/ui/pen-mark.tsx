@@ -1,6 +1,8 @@
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
+// @house/pen-mark: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add.
+
 // The pen layer's vocabulary. Each mark points at something true: see house-style's illustration.md.
 const marks = {
   circle: { viewBox: "0 0 200 40", stretch: true, d: "M10 22 C 8 6, 120 2, 186 10 C 200 14, 196 34, 150 36 C 90 40, 20 38, 12 26 C 8 18, 30 8, 60 6" },

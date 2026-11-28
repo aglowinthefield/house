@@ -2,6 +2,8 @@ import type * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// @house/input: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add.
+
 // Outlined fields on paper. Focus draws a pen ring; aria-invalid turns the border to danger.
 export const fieldClass =
   "w-full min-w-0 rounded-house border border-ink bg-paper px-2.5 text-sm text-ink placeholder:text-ink-muted focused:outline-2 focused:outline-offset-2 focused:outline-pen aria-invalid:border-status-danger disabled:cursor-not-allowed disabled:border-dashed disabled:border-ink-faint disabled:text-ink-muted";
