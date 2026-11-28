@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Checks whether an app's vendored @house files have fallen behind the registry, and can hand the update to Alice.
+// Checks whether an app's vendored @house files have fallen behind the registry, and can hand the update to Topiary.
 //
 //   node scripts/sync.mjs <app-dir>          print JSON; exit 0 up to date, 1 behind, 2 broken
-//   node scripts/sync.mjs <app-dir> --card   also file one Alice card (in Ready) for the update
+//   node scripts/sync.mjs <app-dir> --card   also file one Topiary card (in Ready) for the update
 //
 // It finds the items an app uses from the "// @house/<item>:" line in each vendored file, then asks
 // `shadcn add --dry-run --overwrite` which of them would change. Nothing in the app is written.
@@ -68,12 +68,12 @@ if (flags.includes("--card")) {
     "3. If a vendored change is wrong, say so in the review instead of patching the copy: the fix belongs in aglowinthefield/house.",
   ].join("\n");
   try {
-    const card = JSON.parse(run("alice", ["create", "--title", `Pull @house updates into ${basename(app)}`, "--body", body, "--key", key, "--source", "house-sync", "--json"], { cwd: app }));
+    const card = JSON.parse(run("topiary", ["create", "--title", `Pull @house updates into ${basename(app)}`, "--body", body, "--key", key, "--source", "house-sync", "--json"], { cwd: app }));
     // An existing key returns the earlier card in whatever lane it reached; only a new one moves to Ready.
-    if (card.status === "triage") run("alice", ["ready", card.id, "--yes"], { cwd: app });
+    if (card.status === "triage") run("topiary", ["ready", card.id, "--yes"], { cwd: app });
     console.error(`house sync: card ${card.id} (${card.status === "triage" ? "ready" : card.status})`);
   } catch (e) {
-    fail(`could not file the Alice card:\n${e.stderr || e.message}`);
+    fail(`could not file the Topiary card:\n${e.stderr || e.message}`);
   }
 }
 process.exit(1);
