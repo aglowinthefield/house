@@ -5,13 +5,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-// scripts/sync.mjs runs unattended, so these drive it end to end with fake `npx` and `alice` on PATH.
+// scripts/sync.mjs runs unattended, so these drive it end to end with fake `npx` and `topiary` on PATH.
 const script = new URL("../scripts/sync.mjs", import.meta.url).pathname;
 
 const identical = "│ = src/styles/house.css          skip (identical)\n│ = src/components/ui/button.tsx  skip (identical)\n│ 2 files, 3 deps\n";
 const behind = "│ = src/styles/house.css          skip (identical)\n│ ~ src/components/ui/button.tsx  overwrite\n⚠ 1 file will be overwritten.\n";
 
-function setup(dryRun: string, aliceStatus = "triage") {
+function setup(dryRun: string, topiaryStatus = "triage") {
   const dir = mkdtempSync(join(tmpdir(), "house-sync-"));
   const app = join(dir, "app");
   const bin = join(dir, "bin");
@@ -26,7 +26,7 @@ function setup(dryRun: string, aliceStatus = "triage") {
     chmodSync(join(bin, name), 0o755);
   };
   fake("npx", `cat <<'EOF'\n${dryRun}EOF`);
-  fake("alice", `case "$1" in create) echo '{"id":"c1","status":"${aliceStatus}"}';; *) echo '{}';; esac`);
+  fake("topiary", `case "$1" in create) echo '{"id":"c1","status":"${topiaryStatus}"}';; *) echo '{}';; esac`);
   spawnSync("git", ["init", "-q"], { cwd: app });
   spawnSync("git", ["add", "-A"], { cwd: app });
   const run = (...flags: string[]) => spawnSync("node", [script, app, ...flags], { encoding: "utf8", env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
@@ -54,13 +54,13 @@ test("behind: exits 1 and names the file that would change, without filing a car
   const r = run();
   assert.equal(r.status, 1, r.stderr);
   assert.deepEqual(JSON.parse(r.stdout).changed, ["src/components/ui/button.tsx (overwrite)"]);
-  assert.equal(log("alice"), "");
+  assert.equal(log("topiary"), "");
 });
 
 test("behind with --card: files one keyed card and moves a new one to Ready", () => {
   const { run, log } = setup(behind);
   assert.equal(run("--card").status, 1);
-  const calls = log("alice").trim().split("\n");
+  const calls = log("topiary").trim().split("\n");
   assert.match(calls[0], /^create --title Pull @house updates into app .*--key house-sync:[0-9a-f]{12} --source house-sync --json$/);
   assert.equal(calls[1], "ready c1 --yes");
 });
@@ -68,7 +68,7 @@ test("behind with --card: files one keyed card and moves a new one to Ready", ()
 test("an existing card stays where it is", () => {
   const { run, log } = setup(behind, "review");
   assert.equal(run("--card").status, 1);
-  assert.equal(log("alice").trim().split("\n").length, 1);
+  assert.equal(log("topiary").trim().split("\n").length, 1);
 });
 
 test("an app with no vendored files is an error, not a pass", () => {

@@ -2,7 +2,7 @@ import { StrictMode, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./hub.css";
 import houseCss from "../registry/house/styles/house.css?raw";
-import aliceLine from "./alice-line.png";
+import topiaryLine from "./topiary-line.png";
 import { contrast, parseTokens, type Mode } from "@/lib/tokens";
 import { Badge, type Tone } from "@/registry/house/ui/badge";
 import { Button } from "@/registry/house/ui/button";
@@ -13,7 +13,7 @@ import { FieldError, Input, Select, Textarea } from "@/registry/house/ui/input";
 import { SidebarItem, Tabs, TabsList, TabsTrigger } from "@/registry/house/ui/navigation";
 import { CommandInput, CommandItem, CommandMenu, DialogFooter, DialogPanel, Kbd, Toast, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/house/ui/overlay";
 import { PenMark, type Mark } from "@/registry/house/ui/pen-mark";
-import { AliceToday } from "./alice-today";
+import { TopiaryToday } from "./topiary-today";
 import registry from "../registry.json";
 
 const tokens = parseTokens(houseCss);
@@ -158,7 +158,7 @@ function Hub() {
               </a>
               .
             </Bubble>
-            <Figure src={aliceLine} label="Alice" fade={["left", "bottom"]} className="absolute top-3.5 -right-1 h-[504px] w-[300px]" />
+            <Figure src={topiaryLine} label="Topiary" fade={["left", "bottom"]} className="absolute top-3.5 -right-1 h-[504px] w-[300px]" />
           </header>
 
           <Section id="principles" n="01" title="Principles">
@@ -200,7 +200,7 @@ function Hub() {
                     silk-remix · <b className="text-ink">18d</b> in review
                   </SmallPrint>,
                 ],
-                ["Code", <span className="font-mono text-[13px]">alice/0f651dff · src/fetch.ts</span>],
+                ["Code", <span className="font-mono text-[13px]">topiary/0f651dff · src/fetch.ts</span>],
                 ["Pen 16", <span className="font-pen text-base text-pen">SIL-912 has waited 18 days.</span>],
               ].map(([label, sample], i) => (
                 <div key={i} className="grid grid-cols-[110px_1fr] items-baseline gap-3.5 border-b border-hairline py-2 last:border-b-0">
@@ -252,12 +252,12 @@ function Hub() {
                 <Input placeholder="What needs doing?" aria-label="New card" />
                 <Input defaultValue="Fix sync on resume" data-force="focus" aria-label="Focused example" />
                 <div>
-                  <Input defaultValue="alice/" aria-invalid aria-describedby="branch-error" aria-label="Branch" />
+                  <Input defaultValue="topiary/" aria-invalid aria-describedby="branch-error" aria-label="Branch" />
                   <FieldError id="branch-error">Branch names need a card ID after the slash.</FieldError>
                 </div>
                 <Input disabled defaultValue="silk-remix" aria-label="Repository" />
-                <Select defaultValue="alice" aria-label="Repository">
-                  <option>alice</option>
+                <Select defaultValue="topiary" aria-label="Repository">
+                  <option>topiary</option>
                   <option>coda</option>
                   <option>silk-remix</option>
                 </Select>
@@ -314,7 +314,7 @@ function Hub() {
                         Today
                       </SidebarItem>
                       <SidebarItem count={17} data-force="hover">
-                        alice
+                        topiary
                       </SidebarItem>
                       <SidebarItem count={1}>coda</SidebarItem>
                     </div>
@@ -359,7 +359,7 @@ function Hub() {
                     <Label>Dialog</Label>
                     <DialogPanel className="w-90">
                       <h3 className="mt-0 mb-1.5 text-base font-semibold">Close without merging?</h3>
-                      <p className="mt-0 mb-4 text-sm text-ink-muted">The worktree and branch alice/0f651dff are deleted.</p>
+                      <p className="mt-0 mb-4 text-sm text-ink-muted">The worktree and branch topiary/0f651dff are deleted.</p>
                       <DialogFooter>
                         <Button variant="text" size="sm">
                           Cancel
@@ -426,10 +426,10 @@ function Hub() {
             </Pair>
           </Section>
 
-          <Section id="reference" n="08" title="Reference build" note="Alice's Today page, built only from the parts above. The layout and her drawing stay in Alice.">
+          <Section id="reference" n="08" title="Reference build" note="Topiary's Today page, built only from the parts above. The layout and the drawing stay in Topiary.">
             <div className="flex flex-col gap-4">
-              <AliceToday mode="light" figure={aliceLine} />
-              <AliceToday mode="dark" figure={aliceLine} />
+              <TopiaryToday mode="light" figure={topiaryLine} />
+              <TopiaryToday mode="dark" figure={topiaryLine} />
             </div>
           </Section>
 
@@ -448,7 +448,7 @@ function Hub() {
                 </li>
                 <li>Never edit a copied file. Wrap it instead, so the next add can overwrite it.</li>
                 <li>
-                  Check for updates with <code className="font-mono text-[13px]">node scripts/sync.mjs path/to/app</code>; on mochi a weekly timer does it and files an Alice card when an app is behind.
+                  Check for updates with <code className="font-mono text-[13px]">node scripts/sync.mjs path/to/app</code>; on mochi a weekly timer does it and files a Topiary card when an app is behind.
                 </li>
               </ol>
             </div>

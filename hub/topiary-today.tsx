@@ -5,9 +5,9 @@ import { Input, Select } from "@/registry/house/ui/input";
 import { SidebarItem } from "@/registry/house/ui/navigation";
 import { Circled } from "@/registry/house/ui/pen-mark";
 
-// Alice's Today page, built only from @house parts. Data is a snapshot of the live board.
+// Topiary's Today page, built only from @house parts. Data is a snapshot of the live board.
 const repos = [
-  ["alice", "17 review · 6 failed"],
+  ["topiary", "17 review · 6 failed"],
   ["coda", "1 review"],
   ["impression", "1 review"],
   ["mochi", "1 failed"],
@@ -21,12 +21,12 @@ const stale: [string, string, number][] = [
   ["gh-6617/t1: Decide: can users correct their birthdate to change content settings?", "silk-remix", 3],
 ];
 
-export function AliceToday({ mode, figure }: { mode: "light" | "dark"; figure: string }) {
+export function TopiaryToday({ mode, figure }: { mode: "light" | "dark"; figure: string }) {
   return (
     <div className={`${mode} relative grid h-[760px] grid-cols-[210px_1fr] overflow-hidden rounded-house border border-ink bg-paper text-ink`}>
       <aside className="flex flex-col border-r border-ink px-3.5 pt-5 pb-3">
         <div className="mx-2 mb-5 font-display text-[28px]">
-          alice<span className="text-pen">.</span>
+          topiary<span className="text-pen">.</span>
         </div>
         <SidebarItem active count={44}>
           Today
@@ -44,7 +44,7 @@ export function AliceToday({ mode, figure }: { mode: "light" | "dark"; figure: s
         </SmallPrint>
       </aside>
       <main className="relative py-10 pl-14">
-        <Figure src={figure} label="Alice" fade={["left"]} className="absolute top-8 -right-24 h-[840px] w-[500px]" />
+        <Figure src={figure} label="Topiary" fade={["left"]} className="absolute top-8 -right-24 h-[840px] w-[500px]" />
         <SmallPrint>Fri 2026-11-27 · mochi</SmallPrint>
         <Display className="mt-2">Today</Display>
         <div className="small-print mt-3 flex gap-6 text-ink-muted">
@@ -65,8 +65,8 @@ export function AliceToday({ mode, figure }: { mode: "light" | "dark"; figure: s
         </Bubble>
         <div className="relative z-10 mt-7 flex w-[min(640px,calc(100%-300px))] gap-2">
           <Input placeholder="What needs doing?" aria-label="New card" />
-          <Select defaultValue="alice" aria-label="Repository" className="w-40">
-            <option>alice</option>
+          <Select defaultValue="topiary" aria-label="Repository" className="w-40">
+            <option>topiary</option>
           </Select>
           <Button variant="main">Add</Button>
         </div>
