@@ -14,6 +14,7 @@ import { SidebarItem, Tabs, TabsList, TabsTrigger } from "@/registry/house/ui/na
 import { CommandInput, CommandItem, CommandMenu, DialogFooter, DialogPanel, Kbd, Toast, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/house/ui/overlay";
 import { PenMark, type Mark } from "@/registry/house/ui/pen-mark";
 import { AliceToday } from "./alice-today";
+import registry from "../registry.json";
 
 const tokens = parseTokens(houseCss);
 const sections = [
@@ -137,24 +138,27 @@ function Hub() {
 
         <main className="max-w-[1240px] overflow-hidden px-14 pb-24">
           <header className="relative -mr-14 h-[340px] overflow-hidden">
-            <SmallPrint className="absolute top-11">house · ink and pen</SmallPrint>
+            <SmallPrint className="absolute top-11">aglowinthefield/house</SmallPrint>
             <Display className="absolute top-16">House style</Display>
             <div className="small-print absolute top-[152px] flex gap-6 text-ink-muted">
-              <span>Ink for the software</span>
-              <span>Blue pen for the app's voice</span>
+              <span>
+                <b className="text-ink">{registry.items.length}</b> registry items
+              </span>
+              <span>Light and dark</span>
             </div>
             <p className="absolute top-[190px] w-[470px] text-ink-muted">
-              Quiet, dense, legible tools in the tradition of Linear and native macOS apps, drawn by hand on top, after izm_ni and mmqz8. Every part below is a real component from the{" "}
-              <a href="#use" className="text-inherit decoration-pen underline-offset-3">
-                @house registry
-              </a>
-              . The taste lives in the house-style skill.
+              Quiet, dense tools in the tradition of Linear and native macOS apps, drawn by hand on top. Every part here installs from the @house registry; the rules behind them live in the house-style skill.
             </p>
             <Bubble className="absolute top-14 right-[300px] w-[290px]">
-              Ink prints the software.
-              <br />I write in pen.
+              To put these in an app,
+              <br />
+              start at{" "}
+              <a href="#use" className="text-inherit underline underline-offset-3">
+                Use it
+              </a>
+              .
             </Bubble>
-            <Figure src={aliceLine} label="Alice, drawn in line" fade={["left", "bottom"]} className="absolute top-3.5 -right-1 h-[504px] w-[300px]" />
+            <Figure src={aliceLine} label="Alice" fade={["left", "bottom"]} className="absolute top-3.5 -right-1 h-[504px] w-[300px]" />
           </header>
 
           <Section id="principles" n="01" title="Principles">
@@ -178,11 +182,11 @@ function Hub() {
             </ul>
           </Section>
 
-          <Section id="palette" n="02" title="Palette" note="Six neutral roles do the structure; pen is the one hue the app writes with. Values and ratios are read from house.css itself. Status tones mark stripes, dots and errors only.">
+          <Section id="palette" n="02" title="Palette" note="Neutrals do the structure; pen is the one hue the app writes with. Status tones mark stripes, dots and errors only.">
             <Pair>{(mode) => <PaletteBody mode={mode} />}</Pair>
           </Section>
 
-          <Section id="type" n="03" title="Type" note="Four voices, each with one job. The display face appears once per page. The pen hand belongs to the pen layer and never sets labels, buttons or data.">
+          <Section id="type" n="03" title="Type" note="The display face appears once per page. The pen hand never sets labels, buttons or data.">
             <Pair>
               {[
                 ["Display 76", <span className="font-display text-[56px] leading-none">Today</span>],
@@ -207,7 +211,7 @@ function Hub() {
             </Pair>
           </Section>
 
-          <Section id="buttons" n="04" title="Buttons" note="Importance sets the style: solid ink for the one main action, an offset shadow for a primary that repeats on every row, an outline for secondary, underlined text for the least. Pressing pushes a button into its shadow.">
+          <Section id="buttons" n="04" title="Buttons" note="Importance sets the style: solid ink for the one main action, an offset shadow for a primary that repeats on every row, an outline for secondary, underlined text for the least.">
             <Pair>
               <div className="grid grid-cols-[64px_repeat(5,auto)] items-center gap-x-4 gap-y-3.5">
                 <span />
@@ -242,7 +246,7 @@ function Hub() {
             </Pair>
           </Section>
 
-          <Section id="inputs" n="05" title="Inputs" note="Outlined fields on paper. Focus draws a pen ring; an invalid field turns its border to danger and says what to fix in one line.">
+          <Section id="inputs" n="05" title="Inputs" note="An invalid field says what to fix in one line.">
             <Pair>
               <div className="grid grid-cols-2 items-start gap-x-4 gap-y-3.5">
                 <Input placeholder="What needs doing?" aria-label="New card" />
@@ -274,7 +278,7 @@ function Hub() {
             </Pair>
           </Section>
 
-          <Section id="components" n="06" title="Components" note="Floating layers (dialogs, menus, toasts, tooltips) get a hard ink shadow in place of a blur; everything else sits flat on the paper.">
+          <Section id="components" n="06" title="Components" note="Only floating layers (dialogs, menus, toasts) get a shadow, and it's hard ink, never a blur.">
             <Pair>
               <div className="flex flex-col gap-6.5">
                 <div>
@@ -403,7 +407,7 @@ function Hub() {
             </Pair>
           </Section>
 
-          <Section id="pen" n="07" title="Pen marks" note="The whole vocabulary of the pen layer. Each mark points at something real: a circle around the number that matters, a star beside what needs you, an arrow from a note to its subject.">
+          <Section id="pen" n="07" title="Pen marks" note="Each mark points at something real. A mark that only decorates gets cut.">
             <Pair>
               <div className="grid grid-cols-4 gap-4.5 text-center">
                 {marks.map(([m, label]) => (
@@ -422,14 +426,14 @@ function Hub() {
             </Pair>
           </Section>
 
-          <Section id="reference" n="08" title="Reference build" note="Alice's Today page, assembled only from the components above. Alice keeps her own pieces (this layout, her drawing); the parts come from the registry.">
+          <Section id="reference" n="08" title="Reference build" note="Alice's Today page, built only from the parts above. The layout and her drawing stay in Alice.">
             <div className="flex flex-col gap-4">
               <AliceToday mode="light" figure={aliceLine} />
               <AliceToday mode="dark" figure={aliceLine} />
             </div>
           </Section>
 
-          <Section id="use" n="09" title="Use it" note="Components are copied into each app, so a change here never breaks an app at runtime. Re-run add to pull an update.">
+          <Section id="use" n="09" title="Use it" note="Parts are copied into each app, so a change here reaches an app only when the app pulls it.">
             <div className="rounded-house border border-ink p-6">
               <ol className="m-0 flex list-decimal flex-col gap-3 pl-5 text-sm">
                 <li>
