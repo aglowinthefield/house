@@ -1,6 +1,8 @@
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
+// @house/badge: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add.
+
 // Status is where colour still carries meaning. Apps map their own states onto these tones.
 export type Tone = "neutral" | "attention" | "info" | "success" | "danger" | "warning" | "other";
 

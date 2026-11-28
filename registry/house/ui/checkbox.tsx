@@ -4,6 +4,8 @@ import * as SwitchPrimitive from "@radix-ui/react-switch";
 import { cn } from "@/lib/utils";
 import { PenMark } from "@/registry/house/ui/pen-mark";
 
+// @house/checkbox: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add.
+
 const focusRing = "focused:outline-2 focused:outline-offset-2 focused:outline-pen";
 
 /** A checkbox ticked in pen. */

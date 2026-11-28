@@ -4,6 +4,8 @@ import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { cn } from "@/lib/utils";
 import { PenMark } from "@/registry/house/ui/pen-mark";
 
+// @house/navigation: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add.
+
 /** A sidebar entry. The current one gets a pen circle instead of a filled pill. */
 export function SidebarItem({ active = false, count, asChild = false, className, children, ...props }: { active?: boolean; count?: React.ReactNode; asChild?: boolean } & React.ComponentProps<"a">) {
   const Comp = asChild ? Slot : "a";

@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 import { PenMark } from "@/registry/house/ui/pen-mark";
 import type { Tone } from "@/registry/house/ui/badge";
 
+// @house/card: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add.
+
 const stripe: Record<Tone, string> = {
   neutral: "border-l-status-neutral",
   attention: "border-l-status-attention",

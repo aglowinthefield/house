@@ -4,6 +4,8 @@ import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { cn } from "@/lib/utils";
 import { toneText, type Tone } from "@/registry/house/ui/badge";
 
+// @house/overlay: vendored from https://aglowinthefield.github.io/house. Change it there, then re-run shadcn add.
+
 // Floating layers get a hard ink shadow in place of a blur. Everything else sits flat on the paper.
 export const floatClass = "rounded-house border border-ink bg-raised text-ink";
 
