@@ -1,0 +1,92 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "house",
+  "homepage": "https://aglowinthefield.github.io/house/",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:file",
+      "title": "Tokens",
+      "description": "Ink and pen colours (light and dark), display and pen fonts, radius, shadows, motion, interaction variants and the small-print utility. Import it after tailwindcss.",
+      "dependencies": ["@fontsource/rampart-one", "@fontsource/hachi-maru-pop"],
+      "files": [{ "path": "registry/house/styles/house.css", "type": "registry:file", "target": "~/src/styles/house.css" }]
+    },
+    {
+      "name": "pen-mark",
+      "type": "registry:ui",
+      "title": "Pen marks",
+      "description": "Circle, underline, star, arrow, tick, cross and heart, drawn in pen, plus Circled.",
+      "registryDependencies": ["utils", "@house/tokens"],
+      "files": [{ "path": "registry/house/ui/pen-mark.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Main, row, secondary and text buttons.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "registryDependencies": ["utils", "@house/tokens"],
+      "files": [{ "path": "registry/house/ui/button.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Inputs",
+      "description": "Input, Textarea, a native Select and FieldError.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["utils", "@house/tokens"],
+      "files": [{ "path": "registry/house/ui/input.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox and switch",
+      "description": "A checkbox ticked in pen, and a switch.",
+      "dependencies": ["@radix-ui/react-checkbox", "@radix-ui/react-switch"],
+      "registryDependencies": ["utils", "@house/tokens", "@house/pen-mark"],
+      "files": [{ "path": "registry/house/ui/checkbox.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Status dot and label in small print, with the Tone type apps map their states onto.",
+      "registryDependencies": ["utils", "@house/tokens"],
+      "files": [{ "path": "registry/house/ui/badge.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card and list row",
+      "description": "A raised card with an optional status stripe, and a dense list row.",
+      "registryDependencies": ["utils", "@house/tokens", "@house/pen-mark", "@house/badge"],
+      "files": [{ "path": "registry/house/ui/card.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "navigation",
+      "type": "registry:ui",
+      "title": "Sidebar item and tabs",
+      "description": "Sidebar entries circled in pen when current, and tabs underlined in pen.",
+      "dependencies": ["@radix-ui/react-slot", "@radix-ui/react-tabs"],
+      "registryDependencies": ["utils", "@house/tokens", "@house/pen-mark"],
+      "files": [{ "path": "registry/house/ui/navigation.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "overlay",
+      "type": "registry:ui",
+      "title": "Floating layers",
+      "description": "Dialog, tooltip, toast, command menu and Kbd, with hard ink shadows.",
+      "dependencies": ["@radix-ui/react-dialog", "@radix-ui/react-tooltip"],
+      "registryDependencies": ["utils", "@house/tokens", "@house/badge"],
+      "files": [{ "path": "registry/house/ui/overlay.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "drawn",
+      "type": "registry:ui",
+      "title": "Drawn hand",
+      "description": "Display title, small print, a line-art Figure, the speech Bubble and EmptyState.",
+      "registryDependencies": ["utils", "@house/tokens", "@house/pen-mark"],
+      "files": [{ "path": "registry/house/ui/drawn.tsx", "type": "registry:ui" }]
+    }
+  ]
+}
