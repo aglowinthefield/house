@@ -125,8 +125,8 @@ function Hub() {
             house<span className="text-pen">.</span>
           </div>
           {sections.map(([id, label]) => (
-            <SidebarItem key={id} href={`#${id}`} active={current === id}>
-              {label}
+            <SidebarItem key={id} asChild active={current === id}>
+              <a href={`#${id}`}>{label}</a>
             </SidebarItem>
           ))}
           <SmallPrint className="mt-auto border-t border-hairline px-2 pt-2.5 text-[10px]">
